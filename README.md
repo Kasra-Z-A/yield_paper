@@ -51,7 +51,9 @@ This repository analyzes on-chain behavior of two DeFi yield aggregator vaults o
 ├── ggplot/
 │   ├── ggplot2.Rmd                       # R Markdown for publication-quality figures
 │   ├── ggplot.Rproj                      # RStudio project file
-│   └── figures/                          # PDF figures output by the R notebook
+│   ├── make_figures.R                    # Renders the figures without knitting (paper / ieee mode)
+│   ├── figures/                          # PDF figures output by the R notebook
+│   └── figures_ieee/                     # IEEE single-column figures (ICBC version)
 ├── tests/
 ├── requirements.txt
 └── LICENSE
@@ -126,13 +128,27 @@ Output PDFs are saved to `ggplot/figures/`:
 
 | File | Description |
 |------|-------------|
-| `cdf_yearn_cian.pdf` | CDF of deposit/withdrawal sizes for both protocols; y-axis: Cumulative Probability |
+| `cdf_combined.pdf` | CDF of deposit/withdrawal sizes for both protocols; y-axis: Cumulative Probability |
 | `yearn_exchange_rate.pdf` | Yearn yvUSDC share price over time; y-axis: Exchange Rate (USDC) |
 | `cian_exchange_rate.pdf` | Cian ylstETH share price over time; y-axis: Exchange Rate (ETH) |
 | `cian_deleveraged_combined.pdf` | Cian deleveraged investments and net deposits (USD + ETH); primary y-axis: Amount [USD] |
 | `yearn_combined.pdf` | Yearn net deposits and net investments over time |
 | `yearn_protocols_stacked.pdf` | Weekly net investment flows per lending protocol |
-| `protocol_comparison.pdf` | Side-by-side bar chart comparing total deposits and investments across protocols |
+
+Without knitting the whole document, `make_figures.R` renders the same plots (packages are taken from `.Rlib/` if present):
+
+```bash
+cd ggplot
+Rscript make_figures.R          # paper (LIPIcs) figures, 10 x 4 in -> figures/
+Rscript make_figures.R ieee     # IEEE single-column, 3.5 in wide, 8 pt -> figures_ieee/
+```
+
+The `ieee` mode produces the figures of the IEEE ICBC version: single-column size, 8 pt fonts, legends above the panels, and a shared legend with panel labels for the CDF figure.
+If `.Rlib/` was built for a different R version (e.g., `undefined symbol` errors when loading `rlang`), install the packages listed in `ggplot2.Rmd` into another library and point `YIELD_RLIB` to it:
+
+```bash
+YIELD_RLIB=/path/to/rlib Rscript make_figures.R ieee
+```
 
 ## Results
 
