@@ -51,3 +51,6 @@ ehthumbs.db
 # Large raw transaction data (tracked via Git LFS)
 # data/yearn_transactions.csv
 # data/cian_vault_transactions.csv
+
+# Project-local R package library (built per machine / R version)
+.Rlib/
