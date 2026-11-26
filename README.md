@@ -1,8 +1,6 @@
 # Yield Aggregator Analysis
 
-This repository contains the data and analysis code accompanying the paper:
-
-> **DeFi Yield Aggregators: Analysing Investment Strategies and Structural Dependencies**
+This repository contains the data and analysis code accompanying the paper.
 
 ## Overview
 
