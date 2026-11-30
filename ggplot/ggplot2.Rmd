@@ -15,6 +15,20 @@ library(tidyr)
 theme_set(theme_pubr())
 # English month labels on date axes regardless of the system locale
 invisible(Sys.setlocale("LC_TIME", "C"))
+# R's pdf() device does not embed the base-14 fonts (Helvetica), which IEEE
+# PDF eXpress / EDAS reject ("font is not embedded"). Wrap ggsave() so every
+# PDF is post-processed with Ghostscript to embed (subset) all fonts.
+ggsave <- function(filename, ...) {
+  ggplot2::ggsave(filename, ...)
+  if (grepl("\\.pdf$", filename, ignore.case = TRUE)) {
+    tmp <- tempfile(fileext = ".pdf")
+    grDevices::embedFonts(filename, outfile = tmp, options =
+      "-dPDFSETTINGS=/prepress -dEmbedAllFonts=true -dSubsetFonts=true -dCompatibilityLevel=1.5")
+    file.copy(tmp, filename, overwrite = TRUE)
+    unlink(tmp)
+  }
+  invisible(filename)
+}
 # Output parameters. Defaults reproduce the figures of the LIPIcs/AFT paper
 # (10 x 4 in, base size 12). make_figures.R (mode "ieee") overrides them via options()
 # to export IEEE single-column figures to a separate folder.
